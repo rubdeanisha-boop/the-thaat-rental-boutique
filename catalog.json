@@ -1,0 +1,79 @@
+{
+  "brand": "THE THAAT \u2013 RENTAL BOUTIQUE",
+  "tagline": "Your Special Day Deserves a Royal Thaat.",
+  "whatsapp": "917972612829",
+  "instagram": "@the_thaat",
+  "currency": "INR",
+  "rental_only": true,
+  "products": [
+    {
+      "id": "makar-sankranti-special-01",
+      "name": "Makar Sankranti Special Jewellery Set",
+      "collection": "Festive Royal Collection",
+      "category": "Makar Sankranti Special",
+      "description": "Celebrate Makar Sankranti with this beautiful traditional jewellery set featuring elegant white pearl detailing, red accents and golden finishing.",
+      "rental_price": 500,
+      "rental_duration": "3 Days",
+      "availability": "Available",
+      "occasions": [
+        "Makar Sankranti",
+        "Haldi-Kunku",
+        "Traditional Functions"
+      ],
+      "image": "assets/images/sankrati jew.jpeg",
+      "gallery": [
+        "assets/images/sankrati jew.jpeg",
+        "assets/images/sankrati img 2.jpeg",
+        "assets/images/sankrati img 4.jpeg",
+        "assets/images/sankrati img3.jpeg",
+        "assets/images/sankrati img4.jpeg",
+        "assets/images/sankrati img5.jpeg",
+        "assets/images/sankrati img6.jpeg",
+        "assets/images/sankrati img7.jpeg",
+        "assets/images/sankrati6.jpeg"
+      ]
+    },
+    {
+      "id": "south-indian-bridal-01",
+      "name": "South Indian Bridal Jewellery Set",
+      "collection": "Traditional South Indian Collection",
+      "category": "South Jewellery",
+      "description": "Elegant South Indian jewellery inspired by traditional temple designs, with rich gold detailing and classic red accents.",
+      "rental_price": null,
+      "rental_duration": null,
+      "availability": "Available for Enquiry",
+      "occasions": [
+        "Weddings",
+        "Receptions",
+        "Traditional Functions"
+      ],
+      "image": "assets/images/south img1.jpeg",
+      "gallery": [
+        "assets/images/south img1.jpeg",
+        "assets/images/south img 2.jpeg"
+      ]
+    },
+    {
+      "id": "maharashtrian-bridal-01",
+      "name": "Maharashtrian Bridal Jewellery Set",
+      "collection": "Traditional Maharashtrian Collection",
+      "category": "Maharashtrian Jewellery",
+      "description": "Traditional Maharashtrian bridal jewellery featuring layered necklaces, floral accents and rich gold detailing.",
+      "rental_price": null,
+      "rental_duration": null,
+      "availability": "Available for Enquiry",
+      "occasions": [
+        "Weddings",
+        "Engagements",
+        "Traditional Functions"
+      ],
+      "image": "assets/images/maha img1.jpeg",
+      "gallery": [
+        "assets/images/maha img1.jpeg",
+        "assets/images/maha img2.jpeg",
+        "assets/images/maha img3.jpeg",
+        "assets/images/maha img4.jpeg"
+      ]
+    }
+  ]
+}

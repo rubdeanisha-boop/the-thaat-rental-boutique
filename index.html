@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE THAAT – RENTAL BOUTIQUE</title>
+  <style>
+    :root {
+      --bg-black: #090607;
+      --bg-maroon: #2a0912;
+      --gold: #d4af37;
+      --gold-soft: #f1d98b;
+      --text-light: #f8f3eb;
+      --muted: #cbbba6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top, var(--bg-maroon), var(--bg-black) 65%);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 1rem; padding: 1rem 6%;
+      background: rgba(9, 6, 7, 0.92);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .brand { font-size: 1.25rem; letter-spacing: 0.12em; color: var(--gold); font-weight: bold; }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    nav a { color: var(--text-light); text-decoration: none; font-size: 0.92rem; }
+    nav a:hover { color: var(--gold-soft); }
+    .btn {
+      display: inline-block; padding: 0.65rem 1.25rem; border-radius: 4px;
+      text-decoration: none; font-weight: bold; cursor: pointer; border: none;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-soft)); color: #16090c; }
+    .btn-outline { border: 1px solid var(--gold); color: var(--gold-soft); background: transparent; }
+    .hero { text-align: center; padding: 4.5rem 6% 3rem; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); color: var(--gold-soft); margin-bottom: 0.75rem; }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto 1.75rem; }
+    section { padding: 3rem 6%; max-width: 1200px; margin: 0 auto; }
+    h2 { color: var(--gold); font-size: 1.8rem; margin-bottom: 1.25rem; border-bottom: 1px solid rgba(212,175,55,0.25); padding-bottom: 0.4rem; }
+    .showcase {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem; align-items: center;
+      background: rgba(42, 9, 18, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 10px; padding: 1.75rem;
+    }
+    .showcase img {
+      width: 100%; max-height: 460px; object-fit: contain;
+      border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.4);
+      background: #14090c;
+    }
+    .photo-gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem; margin-top: 1.5rem;
+    }
+    .photo-gallery figure {
+      margin: 0; overflow: hidden; border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: #14090c;
+    }
+    .photo-gallery img {
+      display: block; width: 100%; aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+    .meta { color: var(--muted); margin: 0.5rem 0 1rem; }
+    .price { font-size: 1.4rem; color: var(--gold-soft); font-weight: bold; margin: 0.75rem 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+    .card {
+      background: rgba(20, 9, 12, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px; padding: 1.15rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+    footer {
+      text-align: center; padding: 2.5rem 6%;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--muted);
+    }
+    .wa-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 50;
+      background: #1fa855; color: #fff; text-decoration: none;
+      padding: 0.85rem 1.2rem; border-radius: 999px; font-weight: bold;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">THE THAAT – RENTAL BOUTIQUE</div>
+    <nav>
+      <a href="#sankranti">Makar Sankranti Special</a>
+      <a href="#south-jewellery">South Jewellery</a>
+      <a href="#maharashtrian-jewellery">Maharashtrian Jewellery</a>
+      <a href="#categories">Categories</a>
+      <a href="#how-it-works">How Rental Works</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-gold" href="https://wa.me/917972612829?text=Hello%20THE%20THAAT%2C%20I%20would%20like%20to%20enquire%20about%20jewellery%20rentals." target="_blank" rel="noopener">WhatsApp Booking</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>THE THAAT – RENTAL BOUTIQUE</h1>
+    <p>"Your Special Day Deserves a Royal Thaat." Exclusive Indian jewellery rentals — no sales, no cart.</p>
+    <a class="btn btn-gold" href="#sankranti">Explore Collection</a>
+  </section>
+
+  <section id="sankranti">
+    <h2>Makar Sankranti Special</h2>
+    <div class="showcase">
+      <img src="assets/images/sankrati jew.jpeg" alt="Makar Sankranti Special jewellery set" />
+      <div>
+        <div class="meta">Festive Royal Collection • Rental Only</div>
+        <h3>Makar Sankranti Special Jewellery Set</h3>
+        <p class="meta">Celebrate Makar Sankranti with this beautiful traditional jewellery set featuring elegant white pearl detailing, red accents and golden finishing.</p>
+        <div class="price">Rental Price: ₹500</div>
+        <p class="meta"><strong>Availability:</strong> Available for Booking</p>
+        <p class="meta"><strong>Occasions:</strong> Makar Sankranti, Haldi-Kunku and Traditional Functions</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://wa.me/917972612829?text=Hello%20THE%20THAAT%2C%20I%20want%20to%20book%20the%20Makar%20Sankranti%20Special%20Jewellery%20Set%20(Rental%20%E2%82%B9500)." target="_blank" rel="noopener">Book Now on WhatsApp</a>
+          <a class="btn btn-outline" href="https://wa.me/917972612829?text=Hello%20THE%20THAAT%2C%20please%20share%20availability%20for%20Makar%20Sankranti%20Special%20Jewellery%20Set." target="_blank" rel="noopener">Check Availability</a>
+        </div>
+      </div>
+    </div>
+    <div class="photo-gallery" aria-label="Makar Sankranti jewellery collection">
+      <figure><img src="assets/images/sankrati img 2.jpeg" alt="Makar Sankranti pearl necklace set" /></figure>
+      <figure><img src="assets/images/sankrati img 4.jpeg" alt="Makar Sankranti pink stone jewellery set" /></figure>
+      <figure><img src="assets/images/sankrati img3.jpeg" alt="Makar Sankranti traditional necklace set" /></figure>
+      <figure><img src="assets/images/sankrati img4.jpeg" alt="Makar Sankranti pearl and red stone set" /></figure>
+      <figure><img src="assets/images/sankrati img5.jpeg" alt="Makar Sankranti jewellery worn by a customer" /></figure>
+      <figure><img src="assets/images/sankrati img6.jpeg" alt="Makar Sankranti red stone jewellery set" /></figure>
+      <figure><img src="assets/images/sankrati img7.jpeg" alt="Makar Sankranti complete pearl jewellery set" /></figure>
+      <figure><img src="assets/images/sankrati6.jpeg" alt="Makar Sankranti floral hair and jewellery set" /></figure>
+    </div>
+  </section>
+
+  <section id="south-jewellery">
+    <h2>South Jewellery</h2>
+    <div class="showcase">
+      <img src="assets/images/south img1.jpeg" alt="South Indian bridal jewellery" />
+      <div>
+        <div class="meta">Traditional South Indian Collection • Rental Only</div>
+        <h3>South Indian Bridal Jewellery Set</h3>
+        <p class="meta">Elegant South Indian jewellery inspired by traditional temple designs, with rich gold detailing and classic red accents.</p>
+        <p class="meta"><strong>Availability:</strong> Available for Enquiry</p>
+        <p class="meta"><strong>Occasions:</strong> Weddings, Receptions and Traditional Functions</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://wa.me/917972612829?text=Hello%20THE%20THAAT%2C%20I%20want%20to%20enquire%20about%20the%20South%20Indian%20Bridal%20Jewellery%20Set." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+          <a class="btn btn-outline" href="https://wa.me/917972612829?text=Hello%20THE%20THAAT%2C%20please%20share%20availability%20and%20rental%20price%20for%20the%20South%20Indian%20Bridal%20Jewellery%20Set." target="_blank" rel="noopener">Check Availability</a>
+        </div>
+      </div>
+    </div>
+    <div class="photo-gallery" aria-label="South Jewellery collection">
+      <figure><img src="assets/images/south img1.jpeg" alt="South Indian bridal jewellery look" /></figure>
+      <figure><img src="assets/images/south img 2.jpeg" alt="South Indian traditional red saree jewellery look" /></figure>
+    </div>
+  </section>
+
+  <section id="maharashtrian-jewellery">
+    <h2>Maharashtrian Jewellery</h2>
+    <div class="showcase">
+      <img src="assets/images/maha img1.jpeg" alt="Maharashtrian traditional jewellery" />
+      <div>
+        <div class="meta">Traditional Maharashtrian Collection • Rental Only</div>
+        <h3>Maharashtrian Bridal Jewellery Set</h3>
+        <p class="meta">Traditional Maharashtrian bridal jewellery featuring layered necklaces, floral accents and rich gold detailing.</p>
+        <p class="meta"><strong>Availability:</strong> Available for Enquiry</p>
+        <p class="meta"><strong>Occasions:</strong> Weddings, Engagements and Traditional Functions</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://wa.me/917972612829?text=Hello%20THE%20THAAT%2C%20I%20want%20to%20enquire%20about%20the%20Maharashtrian%20Bridal%20Jewellery%20Set." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+          <a class="btn btn-outline" href="https://wa.me/917972612829?text=Hello%20THE%20THAAT%2C%20please%20share%20availability%20and%20rental%20price%20for%20the%20Maharashtrian%20Bridal%20Jewellery%20Set." target="_blank" rel="noopener">Check Availability</a>
+        </div>
+      </div>
+    </div>
+    <div class="photo-gallery" aria-label="Maharashtrian Jewellery collection">
+      <figure><img src="assets/images/maha img1.jpeg" alt="Maharashtrian bridal necklace set" /></figure>
+      <figure><img src="assets/images/maha img2.jpeg" alt="Maharashtrian jewellery with green saree" /></figure>
+      <figure><img src="assets/images/maha img3.jpeg" alt="Maharashtrian wedding jewellery look" /></figure>
+      <figure><img src="assets/images/maha img4.jpeg" alt="Maharashtrian bridal necklace and earrings" /></figure>
+    </div>
+  </section>
+
+  <section id="categories">
+    <h2>Jewellery Categories</h2>
+    <div class="grid">
+      <div class="card">Bridal Jewellery</div>
+      <div class="card">Traditional Jewellery</div>
+      <div class="card">Necklace Sets</div>
+      <div class="card">Bangles</div>
+      <div class="card">Haldi Jewellery</div>
+      <div class="card">Makar Sankranti Special</div>
+      <a class="card" href="#south-jewellery" style="color: var(--text-light); text-decoration: none;">South Jewellery</a>
+      <a class="card" href="#maharashtrian-jewellery" style="color: var(--text-light); text-decoration: none;">Maharashtrian Jewellery</a>
+      <div class="card">Wedding &amp; Reception Jewellery</div>
+    </div>
+  </section>
+
+  <section id="how-it-works">
+    <h2>How Rental Works</h2>
+    <div class="grid">
+      <div class="card">1. Explore Your Favourite Collection</div>
+      <div class="card">2. Select Your Jewellery</div>
+      <div class="card">3. Check Availability</div>
+      <div class="card">4. Confirm Your Booking</div>
+      <div class="card">5. Enjoy Your Special Occasion</div>
+      <div class="card">6. Return After Rental Period</div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p><strong>THE THAAT – RENTAL BOUTIQUE</strong></p>
+    <p>Phone / WhatsApp: <a href="tel:+917972612829" style="color:var(--gold-soft);">+917972612829</a> • Instagram: @the_thaat</p>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/917972612829?text=Hello%20THE%20THAAT%2C%20I%20would%20like%20to%20enquire%20about%20jewellery%20rentals." target="_blank" rel="noopener">WhatsApp</a>
+</body>
+</html>
