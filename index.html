@@ -27,7 +27,10 @@
       background: rgba(9, 6, 7, 0.92);
       border-bottom: 1px solid rgba(212, 175, 55, 0.35);
     }
-    .brand { font-size: 1.25rem; letter-spacing: 0.12em; color: var(--gold); font-weight: bold; }
+    .brand img {
+      display: block; width: 84px; height: 84px; object-fit: cover; object-position: center;
+      border: 1px solid var(--gold); border-radius: 50%;
+    }
     nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
     nav a { color: var(--text-light); text-decoration: none; font-size: 0.92rem; }
     nav a:hover { color: var(--gold-soft); }
@@ -37,11 +40,81 @@
     }
     .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-soft)); color: #16090c; }
     .btn-outline { border: 1px solid var(--gold); color: var(--gold-soft); background: transparent; }
-    .hero { text-align: center; padding: 4.5rem 6% 3rem; }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); color: var(--gold-soft); margin-bottom: 0.75rem; }
-    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto 1.75rem; }
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      text-align: center; padding: clamp(4rem, 9vw, 7rem) 6% 4rem;
+    }
+    .hero::before {
+      content: ""; position: absolute; z-index: -1; top: -66%; left: 50%;
+      width: min(72vw, 760px); aspect-ratio: 1; transform: translateX(-50%);
+      border: 1px solid rgba(212, 175, 55, 0.08); border-radius: 50%;
+    }
+    .hero-eyebrow {
+      display: inline-block; padding: 0.3rem 1.2rem;
+      border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 999px;
+      color: var(--gold-soft); font: 0.75rem Arial, sans-serif;
+      letter-spacing: 0.25em; text-transform: uppercase;
+    }
+    .hero h1 {
+      color: var(--gold); font-size: clamp(2.6rem, 10vw, 6.5rem);
+      font-weight: normal; letter-spacing: 0.07em; line-height: 1.05;
+      margin: 1.2rem 0 0.25rem;
+    }
+    .hero-subtitle {
+      color: var(--gold-soft); font-size: clamp(1.35rem, 3.2vw, 2rem);
+      font-style: italic; margin-bottom: 1.6rem;
+    }
+    .hero-divider {
+      position: relative; width: min(260px, 60%); height: 1px;
+      margin: 0 auto 1.8rem;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .hero-divider::after {
+      content: ""; position: absolute; top: 50%; left: 50%;
+      width: 8px; height: 8px; background: var(--gold);
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+    .collection-divider { width: 150px; margin: 0.6rem auto 0.9rem; }
+    .hero-tagline {
+      color: var(--text-light); font-size: clamp(1.5rem, 4vw, 2.5rem);
+      line-height: 1.3; margin: 0 auto 0.75rem;
+    }
+    .hero-copy {
+      color: var(--muted); font: clamp(1rem, 2vw, 1.2rem)/1.6 Arial, sans-serif;
+      max-width: 760px; margin: 0 auto 1.75rem;
+    }
     section { padding: 3rem 6%; max-width: 1200px; margin: 0 auto; }
     h2 { color: var(--gold); font-size: 1.8rem; margin-bottom: 1.25rem; border-bottom: 1px solid rgba(212,175,55,0.25); padding-bottom: 0.4rem; }
+    .collections { padding-top: 4rem; padding-bottom: 3.5rem; text-align: center; }
+    .collection-eyebrow {
+      color: var(--gold-soft); font: bold 0.68rem Arial, sans-serif;
+      letter-spacing: 0.3em; text-transform: uppercase;
+    }
+    .collections h2 {
+      border: 0; color: var(--gold); font-size: clamp(2rem, 4vw, 2.7rem);
+      font-weight: normal; letter-spacing: 0.04em; margin: 0.3rem 0 0;
+      padding: 0; text-transform: uppercase;
+    }
+    .collection-intro {
+      color: var(--muted); font: 0.95rem/1.6 Arial, sans-serif;
+      max-width: 600px; margin: 0 auto;
+    }
+    .collection-pills {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 0.55rem; margin-top: 2rem;
+    }
+    .collection-pill {
+      display: inline-block; padding: 0.42rem 0.95rem;
+      border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 999px;
+      color: var(--gold-soft); font: bold 0.78rem Arial, sans-serif;
+      text-decoration: none; white-space: nowrap;
+    }
+    .collection-pill-active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+      border-color: var(--gold); box-shadow: 0 4px 16px rgba(212, 175, 55, 0.2);
+      color: #16090c;
+    }
+    .collection-pills a:hover { border-color: var(--gold-soft); color: var(--text-light); }
     .showcase {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 2rem; align-items: center;
@@ -59,21 +132,160 @@
       gap: 1rem; margin-top: 1.5rem;
     }
     .photo-gallery figure {
-      margin: 0; overflow: hidden; border-radius: 8px;
+      display: flex; flex-direction: column; margin: 0; overflow: hidden; border-radius: 8px;
       border: 1px solid rgba(212, 175, 55, 0.35);
       background: #14090c;
     }
+    .jewellery-image-button {
+      display: block; width: 100%; padding: 0; border: 0;
+      background: transparent; color: inherit; cursor: zoom-in; text-align: left;
+    }
+    .jewellery-image-button:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: -3px; }
     .photo-gallery img {
       display: block; width: 100%; aspect-ratio: 4 / 5;
       object-fit: cover;
     }
+    .jewellery-caption { padding: 0.75rem 0.85rem; text-align: left; }
+    .jewellery-caption h3 { color: var(--gold-soft); font-size: 0.9rem; line-height: 1.35; }
+    .jewellery-caption p { color: var(--gold); font: bold 0.8rem Arial, sans-serif; margin-top: 0.35rem; }
+    .jewellery-dialog {
+      position: relative; width: min(900px, calc(100% - 2rem));
+      max-height: calc(100% - 2rem); margin: auto; padding: 0; overflow: auto;
+      border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 16px;
+      background: #14090c; color: var(--text-light);
+    }
+    .jewellery-dialog::backdrop { background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(4px); }
+    .jewellery-dialog-content { display: grid; grid-template-columns: 1fr 1fr; }
+    .jewellery-dialog-image {
+      display: block; width: 100%; height: 100%; max-height: 70vh;
+      object-fit: contain; background: #090607;
+    }
+    .jewellery-dialog-details { align-self: center; padding: 2rem; }
+    .jewellery-dialog-category {
+      color: var(--gold-soft); font: bold 0.7rem Arial, sans-serif;
+      letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .jewellery-dialog-details h2 {
+      border: 0; color: var(--gold); font-size: 1.8rem; line-height: 1.25;
+      margin: 0.6rem 0; padding: 0;
+    }
+    .jewellery-dialog-details p { color: var(--muted); margin: 0 0 1rem; }
+    .jewellery-dialog-price { color: var(--gold-soft); font-size: 1.25rem; font-weight: bold; margin-bottom: 1.2rem; }
+    .jewellery-dialog-close {
+      position: absolute; top: 0.65rem; right: 0.65rem; z-index: 1;
+      display: grid; width: 38px; height: 38px; place-items: center;
+      border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 50%;
+      background: rgba(9, 6, 7, 0.9); color: var(--gold-soft); cursor: pointer; font-size: 1.5rem;
+    }
+    @media (max-width: 650px) {
+      .jewellery-dialog-content { grid-template-columns: 1fr; }
+      .jewellery-dialog-image { max-height: 45vh; aspect-ratio: 4 / 3; }
+      .jewellery-dialog-details { padding: 1.4rem; }
+    }
     .meta { color: var(--muted); margin: 0.5rem 0 1rem; }
     .price { font-size: 1.4rem; color: var(--gold-soft); font-weight: bold; margin: 0.75rem 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
-    .card {
-      background: rgba(20, 9, 12, 0.85);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      border-radius: 8px; padding: 1.15rem;
+    .how-it-works { padding-top: 4rem; padding-bottom: 5rem; }
+    .steps-heading { margin: 0 auto 2.5rem; text-align: center; }
+    .steps-eyebrow {
+      color: var(--gold-soft); font: bold 0.68rem Arial, sans-serif;
+      letter-spacing: 0.3em; text-transform: uppercase;
+    }
+    .steps-heading h2 {
+      border: 0; color: var(--gold); font-size: clamp(2rem, 4vw, 2.7rem);
+      font-weight: normal; margin: 0.3rem 0 0; padding: 0; text-transform: uppercase;
+    }
+    .steps-divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.8rem; margin-top: 0.6rem; color: var(--gold); font-size: 0.8rem;
+    }
+    .steps-divider::before, .steps-divider::after {
+      content: ""; width: 64px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .steps-divider::after { transform: scaleX(-1); }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+    .step-card {
+      min-height: 160px; padding: 1.2rem 1.3rem;
+      background: linear-gradient(145deg, rgba(42, 9, 18, 0.8), rgba(16, 7, 9, 0.92));
+      border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 14px;
+    }
+    .step-card-top { display: flex; align-items: center; justify-content: space-between; }
+    .step-number { color: rgba(212, 175, 55, 0.5); font-size: 1.55rem; font-weight: bold; }
+    .step-icon {
+      display: grid; width: 38px; height: 38px; place-items: center;
+      border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 50%;
+      background: rgba(93, 17, 28, 0.65); color: var(--gold-soft); font-size: 1rem;
+    }
+    .step-card h3 { color: var(--gold-soft); font-size: 1.05rem; margin: 0.7rem 0 0.3rem; }
+    .step-card p { color: var(--muted); font: 0.83rem/1.6 Arial, sans-serif; }
+    @media (max-width: 800px) {
+      .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .steps-grid { grid-template-columns: 1fr; }
+      .step-card { min-height: 0; }
+    }
+    .why-section { padding-top: 4rem; padding-bottom: 4rem; }
+    .benefits-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem; max-width: 1000px; margin: 0 auto;
+    }
+    .benefit-card {
+      min-height: 160px; padding: 1.2rem 1rem; text-align: center;
+      background: linear-gradient(145deg, rgba(42, 9, 18, 0.8), rgba(16, 7, 9, 0.92));
+      border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 12px;
+    }
+    .benefit-icon {
+      display: grid; width: 36px; height: 36px; place-items: center;
+      margin: 0 auto 0.8rem; border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 50%; background: rgba(93, 17, 28, 0.65);
+      color: var(--gold-soft); font-size: 0.95rem;
+    }
+    .benefit-card h3 { color: var(--gold-soft); font-size: 0.98rem; margin-bottom: 0.4rem; }
+    .benefit-card p { color: var(--muted); font: 0.8rem/1.55 Arial, sans-serif; }
+    .reviews-section {
+      max-width: none; padding: 4.5rem 6%;
+      border-top: 1px solid rgba(212, 175, 55, 0.22);
+      background: rgba(42, 9, 18, 0.28);
+    }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem; max-width: 1000px; margin: 0 auto;
+    }
+    .review-card {
+      display: flex; flex-direction: column; min-height: 170px; padding: 1.15rem;
+      border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 14px;
+      background: linear-gradient(145deg, rgba(42, 9, 18, 0.8), rgba(16, 7, 9, 0.92));
+      text-align: left;
+    }
+    .review-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.08em; }
+    .review-quote {
+      flex: 1; color: var(--text-light); font-size: 0.92rem;
+      font-style: italic; line-height: 1.55; margin: 0.45rem 0 1rem;
+    }
+    .review-identity {
+      display: flex; align-items: center; gap: 0.6rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.18); padding-top: 0.7rem;
+    }
+    .review-avatar {
+      display: grid; width: 28px; height: 28px; flex: 0 0 28px;
+      place-items: center; border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 50%; background: rgba(93, 17, 28, 0.65);
+      color: var(--gold-soft); font-size: 0.72rem;
+    }
+    .review-name { color: var(--gold-soft); font: bold 0.78rem Arial, sans-serif; }
+    .review-category { color: var(--muted); font: 0.66rem Arial, sans-serif; }
+    @media (max-width: 800px) {
+      .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 800px) {
+      .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .benefits-grid { grid-template-columns: 1fr; }
     }
     .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
     footer {
@@ -91,28 +303,55 @@
 </head>
 <body>
   <header>
-    <div class="brand">THE THAAT – RENTAL BOUTIQUE</div>
+    <div class="brand">
+      <img src="assets/images/logo.jpeg" alt="The Thaat Rental Boutique" />
+    </div>
     <nav>
-      <a href="#sankranti">Makar Sankranti Special</a>
-      <a href="#south-jewellery">South Jewellery</a>
-      <a href="#maharashtrian-jewellery">Maharashtrian Jewellery</a>
-      <a href="#categories">Categories</a>
+      <a href="#home">Home</a>
+      <a href="#categories">Collections</a>
       <a href="#how-it-works">How Rental Works</a>
+      <a href="#why-choose">Why Choose Us</a>
+      <a href="#reviews">Reviews</a>
       <a href="#contact">Contact</a>
       <a class="btn btn-gold" href="https://wa.me/917972612829?text=Hello%20THE%20THAAT%2C%20I%20would%20like%20to%20enquire%20about%20jewellery%20rentals." target="_blank" rel="noopener">WhatsApp Booking</a>
     </nav>
   </header>
 
-  <section class="hero">
-    <h1>THE THAAT – RENTAL BOUTIQUE</h1>
-    <p>"Your Special Day Deserves a Royal Thaat." Exclusive Indian jewellery rentals — no sales, no cart.</p>
+  <section id="home" class="hero">
+    <span class="hero-eyebrow">Exclusive Online Jewellery Rental</span>
+    <h1>THE THAAT</h1>
+    <p class="hero-subtitle">— Rental Boutique —</p>
+    <div class="hero-divider" aria-hidden="true"></div>
+    <p class="hero-tagline">“Your Special Day Deserves a Royal Thaat.”</p>
+    <p class="hero-copy">Adorn timeless heritage craftsmanship for weddings, haldi, receptions, and festive celebrations — strictly on rent, effortlessly booked via WhatsApp.</p>
     <a class="btn btn-gold" href="#sankranti">Explore Collection</a>
+  </section>
+
+  <section id="categories" class="collections">
+    <div class="collection-eyebrow">Royal Showroom</div>
+    <h2>Our Collections</h2>
+    <div class="hero-divider collection-divider" aria-hidden="true"></div>
+    <p class="collection-intro">Browse our curated heritage jewellery available strictly for rent. Check availability and reserve your favourite piece directly on WhatsApp.</p>
+    <div class="collection-pills" aria-label="Jewellery categories">
+      <span class="collection-pill collection-pill-active">All Collections</span>
+      <span class="collection-pill">Bridal Jewellery</span>
+      <span class="collection-pill">Traditional Jewellery</span>
+      <span class="collection-pill">Necklace Sets</span>
+      <span class="collection-pill">Bangles</span>
+      <span class="collection-pill">Haldi Jewellery</span>
+      <span class="collection-pill">Makar Sankranti Special</span>
+      <a class="collection-pill" href="#south-jewellery">South Jewellery</a>
+      <a class="collection-pill" href="#maharashtrian-jewellery">Maharashtrian Jewellery</a>
+      <span class="collection-pill">Wedding &amp; Reception Jewellery</span>
+    </div>
   </section>
 
   <section id="sankranti">
     <h2>Makar Sankranti Special</h2>
     <div class="showcase">
-      <img src="assets/images/sankrati jew.jpeg" alt="Makar Sankranti Special jewellery set" />
+      <button class="jewellery-image-button" type="button" data-product-name="Makar Sankranti Special Jewellery Set" data-product-price="₹500">
+        <img src="assets/images/sankrati jew.jpeg" alt="Makar Sankranti Special jewellery set" />
+      </button>
       <div>
         <div class="meta">Festive Royal Collection • Rental Only</div>
         <h3>Makar Sankranti Special Jewellery Set</h3>
@@ -127,25 +366,52 @@
       </div>
     </div>
     <div class="photo-gallery" aria-label="Makar Sankranti jewellery collection">
-      <figure><img src="assets/images/sankrati img 2.jpeg" alt="Makar Sankranti pearl necklace set" /></figure>
-      <figure><img src="assets/images/sankrati img 4.jpeg" alt="Makar Sankranti pink stone jewellery set" /></figure>
-      <figure><img src="assets/images/sankrati img3.jpeg" alt="Makar Sankranti traditional necklace set" /></figure>
-      <figure><img src="assets/images/sankrati img4.jpeg" alt="Makar Sankranti pearl and red stone set" /></figure>
-      <figure><img src="assets/images/sankrati img5.jpeg" alt="Makar Sankranti jewellery worn by a customer" /></figure>
-      <figure><img src="assets/images/sankrati img6.jpeg" alt="Makar Sankranti red stone jewellery set" /></figure>
-      <figure><img src="assets/images/sankrati img7.jpeg" alt="Makar Sankranti complete pearl jewellery set" /></figure>
-      <figure><img src="assets/images/sankrati6.jpeg" alt="Makar Sankranti floral hair and jewellery set" /></figure>
+      <figure>
+        <button class="jewellery-image-button" type="button" data-product-name="Makar Sankranti Pearl Necklace Set" data-product-price="₹500"><img src="assets/images/sankrati img 2.jpeg" alt="Makar Sankranti pearl necklace set" /></button>
+        <figcaption class="jewellery-caption"><h3>Makar Sankranti Pearl Necklace Set</h3><p>Rental Price: ₹500</p></figcaption>
+      </figure>
+      <figure>
+        <button class="jewellery-image-button" type="button" data-product-name="Makar Sankranti Pink Stone Jewellery Set" data-product-price="₹500"><img src="assets/images/sankrati img 4.jpeg" alt="Makar Sankranti pink stone jewellery set" /></button>
+        <figcaption class="jewellery-caption"><h3>Makar Sankranti Pink Stone Jewellery Set</h3><p>Rental Price: ₹500</p></figcaption>
+      </figure>
+      <figure>
+        <button class="jewellery-image-button" type="button" data-product-name="Makar Sankranti Traditional Necklace Set" data-product-price="₹500"><img src="assets/images/sankrati img3.jpeg" alt="Makar Sankranti traditional necklace set" /></button>
+        <figcaption class="jewellery-caption"><h3>Makar Sankranti Traditional Necklace Set</h3><p>Rental Price: ₹500</p></figcaption>
+      </figure>
+      <figure>
+        <button class="jewellery-image-button" type="button" data-product-name="Makar Sankranti Pearl and Red Stone Set" data-product-price="₹500"><img src="assets/images/sankrati img4.jpeg" alt="Makar Sankranti pearl and red stone set" /></button>
+        <figcaption class="jewellery-caption"><h3>Makar Sankranti Pearl and Red Stone Set</h3><p>Rental Price: ₹500</p></figcaption>
+      </figure>
+      <figure>
+        <button class="jewellery-image-button" type="button" data-product-name="Makar Sankranti Jewellery Look" data-product-price="₹500"><img src="assets/images/sankrati img5.jpeg" alt="Makar Sankranti jewellery worn by a customer" /></button>
+        <figcaption class="jewellery-caption"><h3>Makar Sankranti Jewellery Look</h3><p>Rental Price: ₹500</p></figcaption>
+      </figure>
+      <figure>
+        <button class="jewellery-image-button" type="button" data-product-name="Makar Sankranti Red Stone Jewellery Set" data-product-price="₹500"><img src="assets/images/sankrati img6.jpeg" alt="Makar Sankranti red stone jewellery set" /></button>
+        <figcaption class="jewellery-caption"><h3>Makar Sankranti Red Stone Jewellery Set</h3><p>Rental Price: ₹500</p></figcaption>
+      </figure>
+      <figure>
+        <button class="jewellery-image-button" type="button" data-product-name="Makar Sankranti Complete Pearl Jewellery Set" data-product-price="₹500"><img src="assets/images/sankrati img7.jpeg" alt="Makar Sankranti complete pearl jewellery set" /></button>
+        <figcaption class="jewellery-caption"><h3>Makar Sankranti Complete Pearl Jewellery Set</h3><p>Rental Price: ₹500</p></figcaption>
+      </figure>
+      <figure>
+        <button class="jewellery-image-button" type="button" data-product-name="Makar Sankranti Floral Hair and Jewellery Set" data-product-price="₹500"><img src="assets/images/sankrati6.jpeg" alt="Makar Sankranti floral hair and jewellery set" /></button>
+        <figcaption class="jewellery-caption"><h3>Makar Sankranti Floral Hair and Jewellery Set</h3><p>Rental Price: ₹500</p></figcaption>
+      </figure>
     </div>
   </section>
 
   <section id="south-jewellery">
     <h2>South Jewellery</h2>
     <div class="showcase">
-      <img src="assets/images/south img1.jpeg" alt="South Indian bridal jewellery" />
+      <button class="jewellery-image-button" type="button" data-product-name="South Indian Bridal Jewellery Set" data-product-price="₹500">
+        <img src="assets/images/south img1.jpeg" alt="South Indian bridal jewellery" />
+      </button>
       <div>
         <div class="meta">Traditional South Indian Collection • Rental Only</div>
         <h3>South Indian Bridal Jewellery Set</h3>
         <p class="meta">Elegant South Indian jewellery inspired by traditional temple designs, with rich gold detailing and classic red accents.</p>
+        <div class="price">Rental Price: ₹500</div>
         <p class="meta"><strong>Availability:</strong> Available for Enquiry</p>
         <p class="meta"><strong>Occasions:</strong> Weddings, Receptions and Traditional Functions</p>
         <div class="actions">
@@ -155,19 +421,28 @@
       </div>
     </div>
     <div class="photo-gallery" aria-label="South Jewellery collection">
-      <figure><img src="assets/images/south img1.jpeg" alt="South Indian bridal jewellery look" /></figure>
-      <figure><img src="assets/images/south img 2.jpeg" alt="South Indian traditional red saree jewellery look" /></figure>
+      <figure>
+        <button class="jewellery-image-button" type="button" data-product-name="South Indian Bridal Jewellery Look" data-product-price="₹500"><img src="assets/images/south img1.jpeg" alt="South Indian bridal jewellery look" /></button>
+        <figcaption class="jewellery-caption"><h3>South Indian Bridal Jewellery Look</h3><p>Rental Price: ₹500</p></figcaption>
+      </figure>
+      <figure>
+        <button class="jewellery-image-button" type="button" data-product-name="South Indian Traditional Red Saree Jewellery Look" data-product-price="₹500"><img src="assets/images/south img 2.jpeg" alt="South Indian traditional red saree jewellery look" /></button>
+        <figcaption class="jewellery-caption"><h3>South Indian Traditional Red Saree Jewellery Look</h3><p>Rental Price: ₹500</p></figcaption>
+      </figure>
     </div>
   </section>
 
   <section id="maharashtrian-jewellery">
     <h2>Maharashtrian Jewellery</h2>
     <div class="showcase">
-      <img src="assets/images/maha img1.jpeg" alt="Maharashtrian traditional jewellery" />
+      <button class="jewellery-image-button" type="button" data-product-name="Maharashtrian Bridal Jewellery Set" data-product-price="₹500">
+        <img src="assets/images/maha img1.jpeg" alt="Maharashtrian traditional jewellery" />
+      </button>
       <div>
         <div class="meta">Traditional Maharashtrian Collection • Rental Only</div>
         <h3>Maharashtrian Bridal Jewellery Set</h3>
         <p class="meta">Traditional Maharashtrian bridal jewellery featuring layered necklaces, floral accents and rich gold detailing.</p>
+        <div class="price">Rental Price: ₹500</div>
         <p class="meta"><strong>Availability:</strong> Available for Enquiry</p>
         <p class="meta"><strong>Occasions:</strong> Weddings, Engagements and Traditional Functions</p>
         <div class="actions">
@@ -177,45 +452,190 @@
       </div>
     </div>
     <div class="photo-gallery" aria-label="Maharashtrian Jewellery collection">
-      <figure><img src="assets/images/maha img1.jpeg" alt="Maharashtrian bridal necklace set" /></figure>
-      <figure><img src="assets/images/maha img2.jpeg" alt="Maharashtrian jewellery with green saree" /></figure>
-      <figure><img src="assets/images/maha img3.jpeg" alt="Maharashtrian wedding jewellery look" /></figure>
-      <figure><img src="assets/images/maha img4.jpeg" alt="Maharashtrian bridal necklace and earrings" /></figure>
+      <figure>
+        <button class="jewellery-image-button" type="button" data-product-name="Maharashtrian Bridal Necklace Set" data-product-price="₹500"><img src="assets/images/maha img1.jpeg" alt="Maharashtrian bridal necklace set" /></button>
+        <figcaption class="jewellery-caption"><h3>Maharashtrian Bridal Necklace Set</h3><p>Rental Price: ₹500</p></figcaption>
+      </figure>
+      <figure>
+        <button class="jewellery-image-button" type="button" data-product-name="Maharashtrian Jewellery with Green Saree" data-product-price="₹500"><img src="assets/images/maha img2.jpeg" alt="Maharashtrian jewellery with green saree" /></button>
+        <figcaption class="jewellery-caption"><h3>Maharashtrian Jewellery with Green Saree</h3><p>Rental Price: ₹500</p></figcaption>
+      </figure>
+      <figure>
+        <button class="jewellery-image-button" type="button" data-product-name="Maharashtrian Wedding Jewellery Look" data-product-price="₹500"><img src="assets/images/maha img3.jpeg" alt="Maharashtrian wedding jewellery look" /></button>
+        <figcaption class="jewellery-caption"><h3>Maharashtrian Wedding Jewellery Look</h3><p>Rental Price: ₹500</p></figcaption>
+      </figure>
+      <figure>
+        <button class="jewellery-image-button" type="button" data-product-name="Maharashtrian Bridal Necklace and Earrings" data-product-price="₹500"><img src="assets/images/maha img4.jpeg" alt="Maharashtrian bridal necklace and earrings" /></button>
+        <figcaption class="jewellery-caption"><h3>Maharashtrian Bridal Necklace and Earrings</h3><p>Rental Price: ₹500</p></figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="categories">
-    <h2>Jewellery Categories</h2>
-    <div class="grid">
-      <div class="card">Bridal Jewellery</div>
-      <div class="card">Traditional Jewellery</div>
-      <div class="card">Necklace Sets</div>
-      <div class="card">Bangles</div>
-      <div class="card">Haldi Jewellery</div>
-      <div class="card">Makar Sankranti Special</div>
-      <a class="card" href="#south-jewellery" style="color: var(--text-light); text-decoration: none;">South Jewellery</a>
-      <a class="card" href="#maharashtrian-jewellery" style="color: var(--text-light); text-decoration: none;">Maharashtrian Jewellery</a>
-      <div class="card">Wedding &amp; Reception Jewellery</div>
+  <section id="how-it-works" class="how-it-works" aria-labelledby="how-it-works-title">
+    <div class="steps-heading">
+      <div class="steps-eyebrow">Seamless Experience</div>
+      <h2 id="how-it-works-title">How Rental Works</h2>
+      <div class="steps-divider" aria-hidden="true"><span>♛</span></div>
+    </div>
+    <div class="steps-grid">
+      <article class="step-card">
+        <div class="step-card-top"><span class="step-number">01</span><span class="step-icon" aria-hidden="true">⌕</span></div>
+        <h3>Explore Your Favourite Collection</h3>
+        <p>Browse bridal, traditional, haldi, and festive jewellery sets curated for every special occasion.</p>
+      </article>
+      <article class="step-card">
+        <div class="step-card-top"><span class="step-number">02</span><span class="step-icon" aria-hidden="true">◇</span></div>
+        <h3>Select Your Jewellery</h3>
+        <p>View the details, rental price, and photographs of the piece you love.</p>
+      </article>
+      <article class="step-card">
+        <div class="step-card-top"><span class="step-number">03</span><span class="step-icon" aria-hidden="true">▣</span></div>
+        <h3>Check Availability</h3>
+        <p>Share your event date and ask about availability directly on WhatsApp.</p>
+      </article>
+      <article class="step-card">
+        <div class="step-card-top"><span class="step-number">04</span><span class="step-icon" aria-hidden="true">◉</span></div>
+        <h3>Confirm Your Booking</h3>
+        <p>Finalize your reservation dates and rental details with The Thaat boutique team.</p>
+      </article>
+      <article class="step-card">
+        <div class="step-card-top"><span class="step-number">05</span><span class="step-icon" aria-hidden="true">✦</span></div>
+        <h3>Enjoy Your Special Occasion</h3>
+        <p>Wear your chosen jewellery and celebrate your special day in style.</p>
+      </article>
+      <article class="step-card">
+        <div class="step-card-top"><span class="step-number">06</span><span class="step-icon" aria-hidden="true">↶</span></div>
+        <h3>Return the Jewellery After Rental Period</h3>
+        <p>Return the jewellery as agreed after your celebration.</p>
+      </article>
     </div>
   </section>
 
-  <section id="how-it-works">
-    <h2>How Rental Works</h2>
-    <div class="grid">
-      <div class="card">1. Explore Your Favourite Collection</div>
-      <div class="card">2. Select Your Jewellery</div>
-      <div class="card">3. Check Availability</div>
-      <div class="card">4. Confirm Your Booking</div>
-      <div class="card">5. Enjoy Your Special Occasion</div>
-      <div class="card">6. Return After Rental Period</div>
+  <section id="why-choose" class="why-section" aria-labelledby="why-choose-title">
+    <div class="steps-heading">
+      <div class="steps-eyebrow">The Royal Promise</div>
+      <h2 id="why-choose-title">Why Choose The Thaat</h2>
+      <div class="steps-divider" aria-hidden="true"><span>★</span></div>
+    </div>
+    <div class="benefits-grid">
+      <article class="benefit-card">
+        <span class="benefit-icon" aria-hidden="true">♛</span>
+        <h3>Beautiful Premium Collections</h3>
+        <p>Explore bridal, traditional, and festive designs curated for special occasions.</p>
+      </article>
+      <article class="benefit-card">
+        <span class="benefit-icon" aria-hidden="true">₹</span>
+        <h3>Affordable Rental Options</h3>
+        <p>Enjoy statement jewellery for your occasion without purchasing a full set.</p>
+      </article>
+      <article class="benefit-card">
+        <span class="benefit-icon" aria-hidden="true">♥</span>
+        <h3>Made for Special Occasions</h3>
+        <p>Find looks for weddings, receptions, haldi, and festive celebrations.</p>
+      </article>
+      <article class="benefit-card">
+        <span class="benefit-icon" aria-hidden="true">◉</span>
+        <h3>Easy WhatsApp Booking</h3>
+        <p>Ask about availability and booking directly with our team on WhatsApp.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="reviews" class="reviews-section" aria-labelledby="reviews-title">
+    <div class="steps-heading">
+      <div class="steps-eyebrow">Client Love</div>
+      <h2 id="reviews-title">Customer Reviews</h2>
+      <div class="steps-divider" aria-hidden="true"><span>”</span></div>
+    </div>
+    <div class="reviews-grid">
+      <article class="review-card">
+        <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-quote">“I rented my bridal jewellery set from THE THAAT and received endless compliments! The finish was truly royal and the WhatsApp booking process was super smooth.”</p>
+        <div class="review-identity">
+          <span class="review-avatar" aria-hidden="true">P</span>
+          <div><div class="review-name">Priya Deshmukh</div><div class="review-category">Bridal Jewellery Rental</div></div>
+        </div>
+      </article>
+      <article class="review-card">
+        <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-quote">“Affordable rental prices without compromising on luxury! Their Makar Sankranti Special set looked gorgeous with my black saree.”</p>
+        <div class="review-identity">
+          <span class="review-avatar" aria-hidden="true">S</span>
+          <div><div class="review-name">Snehal Kulkarni</div><div class="review-category">Makar Sankranti Special</div></div>
+        </div>
+      </article>
+      <article class="review-card">
+        <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-quote">“Such a classy collection for Haldi and Reception. Zero hassle, genuine original photographs, and very warm customer service.”</p>
+        <div class="review-identity">
+          <span class="review-avatar" aria-hidden="true">A</span>
+          <div><div class="review-name">Aishwarya Patil</div><div class="review-category">Wedding &amp; Reception Set</div></div>
+        </div>
+      </article>
     </div>
   </section>
 
   <footer id="contact">
     <p><strong>THE THAAT – RENTAL BOUTIQUE</strong></p>
-    <p>Phone / WhatsApp: <a href="tel:+917972612829" style="color:var(--gold-soft);">+917972612829</a> • Instagram: @the_thaat</p>
+    <p>Phone / WhatsApp: <a href="tel:+917972612829" style="color:var(--gold-soft);">+917972612829</a> • Instagram: <a href="https://www.instagram.com/the_thaat/" target="_blank" rel="noopener noreferrer" style="color:var(--gold-soft);" aria-label="Visit The Thaat on Instagram">@the_thaat</a></p>
   </footer>
 
+  <dialog class="jewellery-dialog" id="jewellery-dialog" aria-labelledby="jewellery-dialog-title">
+    <button class="jewellery-dialog-close" id="jewellery-dialog-close" type="button" aria-label="Close jewellery details">&times;</button>
+    <div class="jewellery-dialog-content">
+      <img class="jewellery-dialog-image" id="jewellery-dialog-image" alt="" />
+      <div class="jewellery-dialog-details">
+        <div class="jewellery-dialog-category" id="jewellery-dialog-category"></div>
+        <h2 id="jewellery-dialog-title">Jewellery Details</h2>
+        <p id="jewellery-dialog-description"></p>
+        <div class="jewellery-dialog-price" id="jewellery-dialog-price"></div>
+        <a class="btn btn-gold" id="jewellery-dialog-book" href="#" target="_blank" rel="noopener noreferrer">Book this jewellery on WhatsApp</a>
+      </div>
+    </div>
+  </dialog>
+
   <a class="wa-float" href="https://wa.me/917972612829?text=Hello%20THE%20THAAT%2C%20I%20would%20like%20to%20enquire%20about%20jewellery%20rentals." target="_blank" rel="noopener">WhatsApp</a>
+  <script>
+    const jewelleryDialog = document.getElementById("jewellery-dialog");
+    const dialogImage = document.getElementById("jewellery-dialog-image");
+    const dialogCategory = document.getElementById("jewellery-dialog-category");
+    const dialogTitle = document.getElementById("jewellery-dialog-title");
+    const dialogDescription = document.getElementById("jewellery-dialog-description");
+    const dialogPrice = document.getElementById("jewellery-dialog-price");
+    const dialogBook = document.getElementById("jewellery-dialog-book");
+
+    document.querySelectorAll(".jewellery-image-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const section = button.closest("section");
+        const image = button.querySelector("img");
+        const collectionDescription = section.querySelector(".showcase p.meta");
+        const productName = button.dataset.productName;
+        const productPrice = button.dataset.productPrice;
+
+        dialogImage.src = image.src;
+        dialogImage.alt = image.alt;
+        dialogCategory.textContent = section.querySelector("h2").textContent;
+        dialogTitle.textContent = productName;
+        dialogDescription.textContent = collectionDescription
+          ? collectionDescription.textContent
+          : image.alt;
+        dialogPrice.textContent = `Rental Price: ${productPrice}`;
+        dialogBook.href = `https://wa.me/917972612829?text=${encodeURIComponent(
+          `Hello THE THAAT, I would like to book ${productName} for ${productPrice}. Please confirm availability.`
+        )}`;
+        jewelleryDialog.showModal();
+      });
+    });
+
+    document.getElementById("jewellery-dialog-close").addEventListener("click", () => {
+      jewelleryDialog.close();
+    });
+
+    jewelleryDialog.addEventListener("click", (event) => {
+      if (event.target === jewelleryDialog) {
+        jewelleryDialog.close();
+      }
+    });
+  </script>
 </body>
 </html>

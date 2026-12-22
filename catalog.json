@@ -39,7 +39,7 @@
       "collection": "Traditional South Indian Collection",
       "category": "South Jewellery",
       "description": "Elegant South Indian jewellery inspired by traditional temple designs, with rich gold detailing and classic red accents.",
-      "rental_price": null,
+      "rental_price": 500,
       "rental_duration": null,
       "availability": "Available for Enquiry",
       "occasions": [
@@ -59,7 +59,7 @@
       "collection": "Traditional Maharashtrian Collection",
       "category": "Maharashtrian Jewellery",
       "description": "Traditional Maharashtrian bridal jewellery featuring layered necklaces, floral accents and rich gold detailing.",
-      "rental_price": null,
+      "rental_price": 500,
       "rental_duration": null,
       "availability": "Available for Enquiry",
       "occasions": [
